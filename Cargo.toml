@@ -1,0 +1,39 @@
+[package]
+name = "gemini-cli-sdk"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Rust SDK wrapping Google's Gemini CLI as a subprocess via JSON-RPC 2.0"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/anoviumlabs/gemini-cli-sdk"
+keywords = ["gemini", "google", "cli", "sdk", "ai"]
+categories = ["development-tools", "api-bindings"]
+include = ["src/**/*.rs", "Cargo.toml", "LICENSE-MIT", "LICENSE-APACHE", "README.md"]
+
+[dependencies]
+tokio = { version = "1.0", features = ["macros", "rt-multi-thread", "process", "io-util", "sync", "time"] }
+async-trait = "0.1"
+futures-core = "0.3"
+async-stream = "0.3"
+tokio-stream = "0.1"
+dashmap = "6"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+tracing = "0.1"
+typed-builder = "0.20"
+which = "7"
+
+[target.'cfg(unix)'.dependencies]
+nix = { version = "0.29", features = ["signal"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_System_Console", "Win32_Foundation", "Win32_System_Threading"] }
+
+[features]
+default = []
+testing = []
+live-tests = []
+
+[dev-dependencies]
+tokio = { version = "1.0", features = ["test-util"] }
